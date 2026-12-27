@@ -145,11 +145,14 @@ class Network(object):
         nabla_b[-1] = np.sum(delta, axis=1, keepdims=True)
         nabla_w[-1] = np.dot(delta, activations[-2].T)
 
-        # hidden layer 
-        sp = sigmoid_prime(zs[-2])
-        delta = np.dot(self.weights[-1].T, delta) * sp
-        nabla_b[-2] = np.sum(delta, axis=1, keepdims=True)
-        nabla_w[-2] = np.dot(delta, activations[-3].T)
+        # hidden layers 
+        for l in range(2, self.num_layers):
+            z= zs[-l]
+            sp= sigmoid_prime(z)
+            delta= np.dot(self.weights[-l+1].T, delta) * sp
+            nabla_b[-l]= np.sum(delta, axis=1, keepdims=True)
+            nabla_w[-l]= np.dot(delta, activations[-l-1].T)
+
 
         return nabla_b, nabla_w
 
